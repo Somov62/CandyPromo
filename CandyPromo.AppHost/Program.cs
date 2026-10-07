@@ -1,16 +1,16 @@
 ﻿var builder = DistributedApplication.CreateBuilder(args);
 
-// ÐÐ¾Ð´Ð½Ð¸Ð¼Ð°ÐµÐ¼ ÐÐ Postgres SQL Ð¸ Ð²Ð¼ÐµÑÑÐµ Ñ Ð½ÐµÐ¹ PgAdmin
+// БД
 var postgresData = builder.AddPostgres("postgres")
     .WithPgAdmin()
     .AddDatabase("postgres-data");
 
-// ÐÐ·Ð°Ð¿ÑÑÐºÐ°ÐµÐ¼ ÑÐµÑÐ²Ð¸Ñ Ð¼Ð¸Ð³ÑÐ°ÑÐ¸Ð¸ ÐÐ
+// Миграция БД
 var migrationService = builder.AddProject<Projects.CandyPromo_Data_MigrationService>("data-migration-service")
     .WaitFor(postgresData)
     .WithReference(postgresData);
 
-// ÐÐ¾Ð´Ð½Ð¸Ð¼Ð°ÐµÐ¼ Api
+// Сервер API
 var api = builder
     .AddProject<Projects.CandyPromo_Server>("candypromo-server")
     .WithReference(postgresData)
@@ -18,7 +18,7 @@ var api = builder
 
 #if !BACKEND
 
-// ÐÐ¾Ð´Ð½Ð¸Ð¼Ð°ÐµÐ¼ web ÐºÐ»Ð¸ÐµÐ½ÑÐ°
+// Клиент react
 builder.AddJavaScriptApp("react", "../candypromo.client")
     .WithReference(api)
     .WaitFor(api)
