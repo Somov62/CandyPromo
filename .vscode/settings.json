@@ -1,0 +1,4 @@
+{
+    "dotnet.defaultSolution": "CandyPromo.slnx",
+    "csharp-dev-tools.build.configuration": "Debug"
+}
