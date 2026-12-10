@@ -1,5 +1,8 @@
 {
   "appHost": {
     "path": "CandyPromo.AppHost/CandyPromo.AppHost.csproj"
+  },
+  "sdk": {
+    "version": "17.0.1"
   }
 }
