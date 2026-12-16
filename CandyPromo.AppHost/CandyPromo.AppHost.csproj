@@ -1,4 +1,4 @@
-<Project Sdk="Aspire.AppHost.Sdk/17.0.1">
+<Project Sdk="Aspire.AppHost.Sdk/17.0.2">
 
     <PropertyGroup>
         <OutputType>Exe</OutputType>
@@ -13,11 +13,9 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="Aspire.Dashboard.Sdk.linux-x64" Version="17.0.1" />
-        <PackageReference Include="Aspire.Dashboard.Sdk.win-x64" Version="17.0.1" />
-        <PackageReference Include="Aspire.Hosting.JavaScript" Version="17.0.1" />
-        <PackageReference Include="Aspire.Hosting.PostgreSQL" Version="17.0.1" />
-        <PackageReference Include="Roslynator.Analyzers" Version="5.0.1">
+        <PackageReference Include="Aspire.Hosting.JavaScript" Version="17.0.2" />
+        <PackageReference Include="Aspire.Hosting.PostgreSQL" Version="17.0.2" />
+        <PackageReference Include="Roslynator.Analyzers" Version="5.1.0">
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
